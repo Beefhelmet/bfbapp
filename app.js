@@ -928,12 +928,6 @@ function renderCoupleView() {
             <div class="progress-fill h-full rounded-full bg-gradient-to-r from-gold to-terracotta" style="width: 95%"></div>
           </div>
           <p class="text-[10px] text-espresso-muted mt-1.5">Just 4 room nights away from unlocking your Free (generic) promo perk!</p>
-        </div>
-          <div class="w-full h-2.5 bg-sand/70 rounded-full overflow-hidden">
-            <div class="progress-fill h-full rounded-full bg-gradient-to-r from-gold to-terracotta" style="width: 95%"></div>
-          </div>
-          <p class="text-[10px] text-espresso-muted mt-1.5">Just 4 room nights away from unlocking your complimentary flights perk!</p>
-        </div>
         <div class="col-span-2 bg-terracotta-soft rounded-2xl border border-terracotta/25 p-3 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <i data-lucide="clock-alert" class="w-4 h-4 text-terracotta"></i>
