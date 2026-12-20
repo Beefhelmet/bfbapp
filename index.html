@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barefoot Bridal</title>
+  <title>Barefoot Bridal — Destination Wedding Companion</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cormorant Garamond & Poppins -->
@@ -21,26 +21,49 @@
       theme: {
         extend: {
           colors: {
-            ivory: '#FAF7F2',
-            sand: '#EDE4D8',
+            alabaster: '#F7F5F4',
+            porcelain: '#E7E0DA',
+            charcoal: {
+              DEFAULT: '#3C3B3B',
+              muted: '#666363',
+              soft: '#8F8B8B',
+            },
+            mauve: {
+              DEFAULT: '#995C64',
+              dark: '#7F4A51',
+              soft: '#F5ECEE',
+            },
+            dustyrose: {
+              DEFAULT: '#C7979C',
+              dark: '#B18085',
+              soft: '#F9F2F3',
+            },
+            sandstone: {
+              DEFAULT: '#D5B9AE',
+              soft: '#F7F1EE',
+            },
+            // Keeping existing class names mapped to official brand colors
+            // so everything in app.js re-skins automatically
+            ivory: '#F7F5F4',
+            sand: '#E7E0DA',
             terracotta: {
-              DEFAULT: '#C97B63',
-              dark: '#B26750',
-              soft: '#F8ECE8',
+              DEFAULT: '#C7979C',
+              dark: '#B18085',
+              soft: '#F9F2F3',
             },
             sage: {
-              DEFAULT: '#7A948A',
-              dark: '#637C73',
-              soft: '#EDF2F0',
+              DEFAULT: '#995C64',
+              dark: '#7F4A51',
+              soft: '#F5ECEE',
             },
             espresso: {
-              DEFAULT: '#2E2A27',
-              muted: '#6E665E',
-              soft: '#948B82',
+              DEFAULT: '#3C3B3B',
+              muted: '#666363',
+              soft: '#8F8B8B',
             },
             gold: {
-              DEFAULT: '#B89768',
-              soft: '#F6F0E5',
+              DEFAULT: '#D5B9AE',
+              soft: '#F7F1EE',
             },
           },
           fontFamily: {
@@ -59,7 +82,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Barefoot Bridal" />
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-0 sm:p-5 md:p-7 antialiased">
+<body class="min-h-screen flex flex-col items-center justify-center p-0 sm:p-5 md:p-7 font-light antialiased">
 
   <!-- Desktop Showcase Header & Live Guest/Couple Toggle -->
   <div class="hidden sm:flex flex-col items-center gap-2.5 mb-4">
@@ -87,12 +110,12 @@
   </div>
 
   <!-- Sleek iPhone-Style Mobile Device Frame -->
-  <div class="relative w-full sm:w-[404px] h-[100dvh] sm:h-[844px] bg-ivory sm:rounded-[50px] sm:shadow-[0_32px_72px_-16px_rgba(46,42,39,0.28)] sm:border-[10px] sm:border-[#221F1D] flex flex-col overflow-hidden">
+  <div class="relative w-full sm:w-[404px] h-[100dvh] sm:h-[844px] bg-ivory sm:rounded-[50px] sm:shadow-[0_32px_72px_-16px_rgba(46,42,39,0.28)] sm:border-[10px] sm:border-[#3C3B3B] flex flex-col overflow-hidden">
 
     <!-- Status Bar / Dynamic Island (Desktop Frame) -->
     <div class="hidden sm:flex items-center justify-between px-7 pt-2.5 pb-1.5 bg-white text-[11px] font-semibold text-espresso shrink-0">
       <span>9:41</span>
-      <div class="w-24 h-5 bg-[#221F1D] rounded-full mx-auto"></div>
+      <div class="w-24 h-5 bg-[#3C3B3B] rounded-full mx-auto"></div>
       <div class="flex items-center gap-1.5 text-espresso">
         <i data-lucide="signal" class="w-3.5 h-3.5"></i>
         <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
@@ -101,34 +124,34 @@
     </div>
 
     <!-- Persistent App Top Header -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-sand px-4 py-3 shrink-0 z-20">
-      <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex items-baseline gap-1.5">
-            <span class="font-serif italic text-[22px] leading-none font-semibold text-espresso tracking-tight">Barefoot</span>
-            <span class="font-sans text-[9px] font-semibold uppercase tracking-[0.24em] text-terracotta">Bridal</span>
-          </div>
-          <p class="text-[11px] text-espresso-muted truncate mt-0.5">Ariana &amp; Leo • Costa Mujeres, Mexico</p>
-        </div>
+    <header class="relative bg-white/95 backdrop-blur-md border-b border-porcelain px-4 py-3 shrink-0 z-20">
+      <div class="flex flex-col items-center justify-center">
+        <!-- Official Barefoot Bridal Logo (center-aligned with clear space, no stretching) -->
+        <img
+          src="images/BB_Secondary_Black.png"
+          alt="Barefoot Bridal"
+          class="h-8 w-auto object-contain mx-auto my-1"
+        />
+        <p class="text-[10px] text-charcoal-muted truncate mt-0.5">Ariana &amp; Leo • Costa Mujeres, Mexico</p>
+      </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Mobile-only compact mode toggle -->
-          <button
-            id="mobile-mode-btn"
-            onclick="toggleViewMode()"
-            class="sm:hidden px-2.5 py-1 rounded-full text-[10px] font-semibold border border-sand bg-ivory text-espresso hover:bg-sand/40 transition"
-          >
-            Couple View
-          </button>
-          <button
-            onclick="openNotificationsModal()"
-            class="relative w-9 h-9 rounded-full bg-ivory border border-sand flex items-center justify-center text-espresso hover:bg-terracotta-soft transition"
-            aria-label="Notifications"
-          >
-            <i data-lucide="bell" class="w-4 h-4"></i>
-            <span id="notif-dot" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-terracotta ring-2 ring-ivory"></span>
-          </button>
-        </div>
+      <!-- Right-side action buttons pinned so the logo stays truly centered -->
+      <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+        <button
+          id="mobile-mode-btn"
+          onclick="toggleViewMode()"
+          class="sm:hidden px-2.5 py-1 rounded-full text-[10px] font-semibold border border-porcelain bg-alabaster text-charcoal hover:bg-porcelain/40 transition"
+        >
+          Couple View
+        </button>
+        <button
+          onclick="openNotificationsModal()"
+          class="relative w-8 h-8 rounded-full bg-alabaster border border-porcelain flex items-center justify-center text-charcoal hover:bg-dustyrose-soft transition"
+          aria-label="Notifications"
+        >
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dustyrose ring-2 ring-alabaster"></span>
+        </button>
       </div>
     </header>
 
