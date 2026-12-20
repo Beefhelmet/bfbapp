@@ -196,7 +196,7 @@ function setViewMode(mode) {
     if (dCouple) dCouple.className = 'px-5 py-1.5 rounded-full text-xs font-medium transition-all bg-sage text-white shadow-sm';
     if (dGuest) dGuest.className = 'px-5 py-1.5 rounded-full text-xs font-medium transition-all text-espresso-muted hover:text-espresso';
     if (mBtn) mBtn.textContent = 'Guest View';
-    bottomNav.classList.add('hidden');
+    //bottomNav.classList.add('hidden'); //<---Hides the bottom nav bar in Couple View
   }
   render();
   document.getElementById('app-content').scrollTop = 0;
@@ -1038,7 +1038,12 @@ function enterDemoMode() {
 }
 
 function unlockHub(mode, showToggles) {
-  document.getElementById('auth-screen').classList.add('hidden');
+  const authScreen = document.getElementById('auth-screen');
+  if (authScreen) {
+    authScreen.classList.add('hidden');
+    authScreen.style.display = 'none'; // guarantees it can't intercept touches/scrolls
+  }
+
   // Hide Guest/Couple toggle buttons for real-code logins; show in Demo mode
   const desktopToggle = document.getElementById('desktop-guest-btn')?.parentElement;
   const mobileToggle = document.getElementById('mobile-mode-btn');
@@ -1050,7 +1055,12 @@ function unlockHub(mode, showToggles) {
 }
 
 function logoutToSplash() {
+  const authScreen = document.getElementById('auth-screen');
+  if (authScreen) {
+    authScreen.classList.remove('hidden');
+    authScreen.style.display = ''; // restores flex display so it covers the screen again
+  }
+
   document.getElementById('group-code-input').value = '';
   document.getElementById('auth-error').classList.add('hidden');
-  document.getElementById('auth-screen').classList.remove('hidden');
 }
