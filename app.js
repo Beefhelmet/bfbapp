@@ -1014,3 +1014,43 @@ function render() {
 window.addEventListener('DOMContentLoaded', () => {
   render();
 });
+
+// --- Splash / Auth Gate (Prototype Mock) ---
+function handleGroupLogin() {
+  const input = document.getElementById('group-code-input');
+  const errorEl = document.getElementById('auth-error');
+  const code = (input.value || '').trim().toUpperCase();
+
+  if (code === 'GUEST') {
+    errorEl.classList.add('hidden');
+    unlockHub('guest', false);
+  } else if (code === 'COUPLE') {
+    errorEl.classList.add('hidden');
+    unlockHub('couple', false);
+  } else {
+    errorEl.classList.remove('hidden');
+  }
+}
+
+function enterDemoMode() {
+  document.getElementById('auth-error').classList.add('hidden');
+  unlockHub('guest', true);
+}
+
+function unlockHub(mode, showToggles) {
+  document.getElementById('auth-screen').classList.add('hidden');
+  // Hide Guest/Couple toggle buttons for real-code logins; show in Demo mode
+  const desktopToggle = document.getElementById('desktop-guest-btn')?.parentElement;
+  const mobileToggle = document.getElementById('mobile-mode-btn');
+  if (desktopToggle) desktopToggle.classList.toggle('hidden', !showToggles);
+  if (mobileToggle) mobileToggle.classList.toggle('hidden', !showToggles);
+
+  setViewMode(mode);
+  if (window.lucide) lucide.createIcons();
+}
+
+function logoutToSplash() {
+  document.getElementById('group-code-input').value = '';
+  document.getElementById('auth-error').classList.add('hidden');
+  document.getElementById('auth-screen').classList.remove('hidden');
+}

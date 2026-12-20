@@ -123,6 +123,58 @@
       </div>
     </div>
 
+    <!-- Splash / Login Gate Screen -->
+    <div id="auth-screen" class="absolute inset-0 z-40 bg-alabaster flex flex-col items-center justify-between px-6 py-10">
+      <div class="w-full flex flex-col items-center mt-8">
+        <img
+          src="images/BB_Secondary_Black.png"
+          alt="Barefoot Bridal"
+          class="h-10 w-auto object-contain mb-3"
+        />
+        <p class="text-[11px] uppercase tracking-[0.2em] text-mauve font-semibold">Wedding Companion</p>
+      </div>
+
+      <div class="w-full flex flex-col gap-3">
+        <div class="bg-white border border-porcelain rounded-2xl p-4 shadow-sm">
+          <label for="group-code-input" class="block text-[11px] font-semibold text-charcoal mb-1.5">
+            Have a wedding group code?
+          </label>
+          <input
+            id="group-code-input"
+            type="text"
+            placeholder="e.g., GUEST or COUPLE"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-porcelain bg-alabaster text-sm text-charcoal placeholder:text-charcoal-soft focus:outline-none focus:border-mauve uppercase"
+          />
+          <p id="auth-error" class="hidden text-[11px] text-mauve mt-1.5">
+            Try <strong>GUEST</strong>, <strong>COUPLE</strong>, or tap View Demo below.
+          </p>
+          <button
+            onclick="handleGroupLogin()"
+            class="w-full mt-3 py-2.5 rounded-xl bg-mauve hover:bg-mauve-dark text-white text-xs font-semibold tracking-wide transition"
+          >
+            Enter Wedding Hub
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 my-1">
+          <div class="h-px flex-1 bg-porcelain"></div>
+          <span class="text-[10px] uppercase tracking-widest text-charcoal-soft">or</span>
+          <div class="h-px flex-1 bg-porcelain"></div>
+        </div>
+
+        <button
+          onclick="enterDemoMode()"
+          class="w-full py-2.5 rounded-xl border border-porcelain bg-white hover:bg-dustyrose-soft text-charcoal text-xs font-semibold tracking-wide transition"
+        >
+          View Demo
+        </button>
+      </div>
+
+      <p class="text-[10px] text-charcoal-soft text-center">
+        Demo codes: <strong>GUEST</strong> • <strong>COUPLE</strong>
+      </p>
+    </div>
+
     <!-- Persistent App Top Header -->
     <header class="bg-white/95 backdrop-blur-md border-b border-porcelain px-4 py-3 shrink-0 z-20">
       <div class="flex items-center justify-between gap-2">
@@ -145,6 +197,8 @@
           >
             Couple View
           </button>
+          
+          <!--Logout Button-->
           <button
             onclick="openNotificationsModal()"
             class="relative w-9 h-9 rounded-full bg-alabaster border border-porcelain flex items-center justify-center text-charcoal hover:bg-dustyrose-soft transition"
@@ -152,6 +206,14 @@
           >
             <i data-lucide="bell" class="w-4 h-4"></i>
             <span id="notif-dot" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-dustyrose ring-2 ring-alabaster"></span>
+          </button>
+          <button
+            onclick="logoutToSplash()"
+            class="w-9 h-9 rounded-full bg-alabaster border border-porcelain flex items-center justify-center text-charcoal hover:bg-dustyrose-soft transition"
+            aria-label="Log out"
+            title="Switch Group / Log Out"
+          >
+            <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
