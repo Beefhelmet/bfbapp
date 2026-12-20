@@ -132,8 +132,8 @@ const state = {
       caption: 'Our Villas Boramar oceanfront ceremony arch at golden hour',
       likes: 54,
       liked: true,
-      bg: 'linear-gradient(155deg, #7A948A 0%, #B4C4BC 48%, #EDE4D8 100%)',
-      svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><circle cx="158" cy="48" r="24" fill="#FAF7F2" opacity="0.9"/><path d="M0,122 Q55,108 110,122 T220,122 L220,180 L0,180 Z" fill="#637C73" opacity="0.55"/><path d="M0,136 Q60,124 120,136 T220,136 L220,180 L0,180 Z" fill="#FAF7F2" opacity="0.94"/><rect x="76" y="62" width="68" height="62" rx="2" fill="none" stroke="#FAF7F2" stroke-width="2.5"/><path d="M76,62 Q110,38 144,62" fill="none" stroke="#C97B63" stroke-width="4"/></svg>`,
+      bg: 'linear-gradient(155deg, #995C64 0%, #C7979C 48%, #E7E0DA 100%)',
+      svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><circle cx="158" cy="48" r="24" fill="#F7F5F4" opacity="0.9"/><path d="M0,122 Q55,108 110,122 T220,122 L220,180 L0,180 Z" fill="#3C3B3B" opacity="0.45"/><path d="M0,136 Q60,124 120,136 T220,136 L220,180 L0,180 Z" fill="#F7F5F4" opacity="0.94"/><rect x="76" y="62" width="68" height="62" rx="2" fill="none" stroke="#F7F5F4" stroke-width="2.5"/><path d="M76,62 Q110,38 144,62" fill="none" stroke="#C7979C" stroke-width="4"/></svg>`,
     },
     {
       id: 'p2',
@@ -142,8 +142,8 @@ const state = {
       caption: 'First glimpse of the Costa Mujeres shoreline from our balcony',
       likes: 31,
       liked: false,
-      bg: 'linear-gradient(160deg, #8BA69C 0%, #C6D6CF 55%, #F4ECE1 100%)',
-      svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><path d="M0,115 Q55,104 110,115 T220,115 L220,180 L0,180 Z" fill="#7A948A" opacity="0.58"/><path d="M0,135 Q65,126 130,135 T220,135 L220,180 L0,180 Z" fill="#EDE4D8"/><path d="M40,140 Q48,70 80,44" stroke="#2E2A27" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80,44 Q106,32 120,54 M80,44 Q58,26 38,40 M80,44 Q84,20 102,22 M80,44 Q52,50 40,70" stroke="#2E2A27" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
+      bg: 'linear-gradient(160deg, #995C64 0%, #D5B9AE 55%, #F7F5F4 100%)',
+      svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><path d="M0,115 Q55,104 110,115 T220,115 L220,180 L0,180 Z" fill="#995C64" opacity="0.48"/><path d="M0,135 Q65,126 130,135 T220,135 L220,180 L0,180 Z" fill="#E7E0DA"/><path d="M40,140 Q48,70 80,44" stroke="#3C3B3B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80,44 Q106,32 120,54 M80,44 Q58,26 38,40 M80,44 Q84,20 102,22 M80,44 Q52,50 40,70" stroke="#3C3B3B" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
     },
     {
       id: 'p3',
@@ -152,8 +152,8 @@ const state = {
       caption: 'Sky Lounge sunset champagne tower ready for Friday',
       likes: 42,
       liked: true,
-      bg: 'linear-gradient(155deg, #C97B63 0%, #E0A793 58%, #FAF7F2 100%)',
-      svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><circle cx="110" cy="70" r="34" fill="#FAF7F2" opacity="0.55"/><polygon points="94,72 126,72 110,96" fill="#FAF7F2" opacity="0.9"/><line x1="110" y1="96" x2="110" y2="124" stroke="#FAF7F2" stroke-width="3"/><line x1="94" y1="124" x2="126" y2="124" stroke="#FAF7F2" stroke-width="3"/><circle cx="110" cy="64" r="3.5" fill="#B89768"/></svg>`,
+      bg: 'linear-gradient(155deg, #C7979C 0%, #D5B9AE 58%, #F7F5F4 100%)',
+      svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><circle cx="110" cy="70" r="34" fill="#F7F5F4" opacity="0.55"/><polygon points="94,72 126,72 110,96" fill="#F7F5F4" opacity="0.9"/><line x1="110" y1="96" x2="110" y2="124" stroke="#F7F5F4" stroke-width="3"/><line x1="94" y1="124" x2="126" y2="124" stroke="#F7F5F4" stroke-width="3"/><circle cx="110" cy="64" r="3.5" fill="#995C64"/></svg>`,
     },
     {
       id: 'p4',
@@ -162,8 +162,8 @@ const state = {
       caption: 'Custom welcome totes packed with SPF & itinerary cards',
       likes: 27,
       liked: false,
-      bg: 'linear-gradient(155deg, #EDE4D8 0%, #FAF7F2 100%)',
-      svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><rect x="70" y="60" width="80" height="74" rx="10" fill="#FAF7F2" stroke="#C97B63" stroke-width="2.5"/><path d="M90,60 C90,34 130,34 130,60" fill="none" stroke="#7A948A" stroke-width="4"/><text x="110" y="103" text-anchor="middle" fill="#2E2A27" font-size="16" font-family="serif" font-style="italic">A &amp; L</text></svg>`,
+      bg: 'linear-gradient(155deg, #E7E0DA 0%, #F7F5F4 100%)',
+      svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><rect x="70" y="60" width="80" height="74" rx="10" fill="#F7F5F4" stroke="#C7979C" stroke-width="2.5"/><path d="M90,60 C90,34 130,34 130,60" fill="none" stroke="#995C64" stroke-width="4"/><text x="110" y="103" text-anchor="middle" fill="#3C3B3B" font-size="16" font-family="serif" font-style="italic">A &amp; L</text></svg>`,
     },
   ],
   guestSearch: '',
@@ -436,8 +436,8 @@ function submitPhoto() {
     caption: cap,
     likes: 1,
     liked: true,
-    bg: 'linear-gradient(155deg, #B89768 0%, #DFCAA6 58%, #FAF7F2 100%)',
-    svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><circle cx="110" cy="74" r="32" fill="#FAF7F2" opacity="0.72"/><path d="M0,124 Q60,110 120,124 T220,124 L220,180 L0,180 Z" fill="#7A948A" opacity="0.6"/><path d="M0,140 Q60,130 120,140 T220,140 L220,180 L0,180 Z" fill="#FAF7F2" opacity="0.9"/></svg>`,
+    bg: 'linear-gradient(155deg, #D5B9AE 0%, #E7E0DA 58%, #F7F5F4 100%)',
+    svg: `<svg viewBox="0 0 220 180" class="w-full h-full"><circle cx="110" cy="74" r="32" fill="#F7F5F4" opacity="0.72"/><path d="M0,124 Q60,110 120,124 T220,124 L220,180 L0,180 Z" fill="#995C64" opacity="0.55"/><path d="M0,140 Q60,130 120,140 T220,140 L220,180 L0,180 Z" fill="#F7F5F4" opacity="0.9"/></svg>`,
   });
   closeModal();
   showToast('Photo added to the shared gallery!', 'camera');
@@ -483,11 +483,11 @@ function renderHomeView() {
       <!-- Warm Hero Banner -->
       <div class="relative mx-4 mt-4 rounded-3xl overflow-hidden shadow-md border border-sand">
         <div class="h-48 px-5 py-5 flex flex-col justify-between text-white relative"
-             style="background: linear-gradient(150deg, #637C73 0%, #7A948A 46%, #C97B63 100%);">
+             style="background: linear-gradient(150deg, #3C3B3B 0%, #995C64 52%, #C7979C 100%);"
           <!-- Subtle decorative arch -->
           <svg class="absolute right-[-22px] bottom-[-18px] w-44 h-44 opacity-20" viewBox="0 0 120 120">
-            <path d="M18,120 L18,52 A42,42 0 0,1 102,52 L102,120" fill="none" stroke="#FAF7F2" stroke-width="5"/>
-            <circle cx="60" cy="48" r="10" fill="#FAF7F2"/>
+            <path d="M18,120 L18,52 A42,42 0 0,1 102,52 L102,120" fill="none" stroke="#F7F5F4" stroke-width="5"/>
+            <circle cx="60" cy="48" r="10" fill="#F7F5F4"/>
           </svg>
 
           <div class="flex items-center justify-between relative z-10">
