@@ -207,6 +207,7 @@ function toggleViewMode() {
 }
 
 function switchTab(tab) {
+  state.viewMode = 'guest';
   state.activeTab = tab;
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     const isActive = btn.getAttribute('data-tab') === tab;
@@ -483,7 +484,7 @@ function renderHomeView() {
       <!-- Warm Hero Banner -->
       <div class="relative mx-4 mt-4 rounded-3xl overflow-hidden shadow-md border border-sand">
         <div class="h-48 px-5 py-5 flex flex-col justify-between text-white relative"
-             style="background: linear-gradient(150deg, #3C3B3B 0%, #995C64 52%, #C7979C 100%);"
+             style="background: linear-gradient(150deg, #3C3B3B 0%, #995C64 52%, #C7979C 100%);">
           <!-- Subtle decorative arch -->
           <svg class="absolute right-[-22px] bottom-[-18px] w-44 h-44 opacity-20" viewBox="0 0 120 120">
             <path d="M18,120 L18,52 A42,42 0 0,1 102,52 L102,120" fill="none" stroke="#F7F5F4" stroke-width="5"/>
