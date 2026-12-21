@@ -468,8 +468,7 @@ function sendBroadcast(e) {
   if (dot) dot.classList.remove('hidden');
   showToast('Broadcast sent to all guests!', 'megaphone');
   // Switch to Guest View Home tab so user immediately sees live sync
-  state.activeTab = 'home';
-  setViewMode('guest');
+  switchTab('home');
 }
 
 function updateGuestSearch(val) {
@@ -871,7 +870,8 @@ function renderGalleryView() {
 
       <!-- 2-Column Photo Grid -->
       <div class="grid grid-cols-2 gap-3">
-        ${filtered.map((p) => `
+
+      ${filtered.map((p) => `
           <div class="bg-white rounded-2xl border border-sand overflow-hidden shadow-sm flex flex-col">
             <button onclick="openLightbox('${p.id}')" class="relative aspect-[4/3.6] w-full text-left overflow-hidden group" style="background: ${p.bg}">
               ${p.svg}
@@ -907,17 +907,11 @@ function renderCoupleView() {
   };
 
   return `
-    <div class="view-enter p-4 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sage">Couple Admin Studio</span>
-          <h2 class="font-serif italic text-[28px] leading-none font-semibold text-espresso mt-0.5">Dashboard</h2>
-        </div>
-        <button onclick="setViewMode('guest')" class="px-3 py-1.5 rounded-full border border-sand bg-white text-[11px] font-medium text-espresso hover:bg-sand/40 transition">
-          Exit Admin
-        </button>
-      </div>
-
+  <div class="view-enter p-4 space-y-4">
+    <div class="mb-1">
+      <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sage">Couple Admin Studio</span>
+      <h2 class="font-serif italic text-[28px] leading-none font-semibold text-espresso mt-0.5">Dashboard</h2>
+    </div>
       <!-- KPI Metric Cards -->
       <div class="grid grid-cols-2 gap-2.5">
         <div class="bg-white rounded-2xl border border-sand p-3.5 shadow-sm">
