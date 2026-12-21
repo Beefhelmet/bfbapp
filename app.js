@@ -207,18 +207,26 @@ function toggleViewMode() {
 }
 
 function switchTab(tab) {
-  state.viewMode = 'guest';
+  state.viewMode = tab === 'admin' ? 'couple' : 'guest';
   state.activeTab = tab;
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     const isActive = btn.getAttribute('data-tab') === tab;
-    btn.classList.toggle('text-terracotta', isActive);
+    btn.classList.toggle('text-terracotta', isActive && tab !== 'admin');
+    btn.classList.toggle('text-sage', isActive && tab === 'admin');
     btn.classList.toggle('text-espresso-soft', !isActive);
-    btn.querySelector('span:last-child').className = isActive
-      ? 'text-[10px] font-semibold tracking-wide'
-      : 'text-[10px] font-medium tracking-wide';
+    const label = btn.querySelector('span:last-child');
+    if (label) {
+      label.className = isActive
+        ? 'text-[10px] font-semibold tracking-wide'
+        : 'text-[10px] font-medium tracking-wide';
+    }
   });
   render();
   document.getElementById('app-content').scrollTop = 0;
+}
+
+function openAdminTab() {
+  switchTab('admin');
 }
 
 // =========================================================================
@@ -1042,16 +1050,25 @@ function unlockHub(mode, showToggles) {
   const authScreen = document.getElementById('auth-screen');
   if (authScreen) {
     authScreen.classList.add('hidden');
-    authScreen.style.display = 'none'; // guarantees it can't intercept touches/scrolls
+    authScreen.style.display = 'none';
   }
 
-  // Hide Guest/Couple toggle buttons for real-code logins; show in Demo mode
+  // Keep the header toggle hidden for real-code logins; show in Demo mode only
   const desktopToggle = document.getElementById('desktop-guest-btn')?.parentElement;
   const mobileToggle = document.getElementById('mobile-mode-btn');
   if (desktopToggle) desktopToggle.classList.toggle('hidden', !showToggles);
   if (mobileToggle) mobileToggle.classList.toggle('hidden', !showToggles);
 
-  setViewMode(mode);
+  // Show the 5th "Admin" bottom nav tab for Couple logins and Demo mode
+  const adminNavBtn = document.getElementById('nav-admin-btn');
+  const allowAdmin = showToggles || mode === 'couple';
+  if (adminNavBtn) adminNavBtn.classList.toggle('hidden', !allowAdmin);
+
+  if (mode === 'couple') {
+    switchTab('admin');
+  } else {
+    switchTab('home');
+  }
   if (window.lucide) lucide.createIcons();
 }
 
