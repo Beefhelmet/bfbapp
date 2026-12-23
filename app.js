@@ -597,44 +597,46 @@ function renderHomeView() {
             <p class="text-xs text-espresso-muted leading-relaxed mt-2">${ev.desc}</p>
 
             <!-- RSVP Toggle Buttons -->
-            <div class="mt-3.5 pt-3 border-t border-sand/80">
-              <div class="flex items-center justify-between text-[10px] text-espresso-soft mb-2">
-                <span>Your RSVP</span>
-                <span>${ev.going} Going • ${ev.maybe} Maybe</span>
+            ${ev.rsvpEnabled !== false ? `
+              <div class="mt-3.5 pt-3 border-t border-sand/80">
+                <div class="flex items-center justify-between text-[10px] text-espresso-soft mb-2">
+                  <span>Your RSVP</span>
+                  <span>${ev.going} Going • ${ev.maybe} Maybe</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button
+                    onclick="setRsvp('${state.selectedDay}', '${ev.id}', 'going')"
+                    class="py-1.5 rounded-full text-[11px] font-medium border transition-all ${
+                      ev.rsvp === 'going'
+                        ? 'bg-sage text-white border-sage shadow-sm'
+                        : 'bg-ivory text-espresso-muted border-sand hover:border-sage'
+                    }"
+                  >
+                    Going
+                  </button>
+                  <button
+                    onclick="setRsvp('${state.selectedDay}', '${ev.id}', 'maybe')"
+                    class="py-1.5 rounded-full text-[11px] font-medium border transition-all ${
+                      ev.rsvp === 'maybe'
+                        ? 'bg-gold text-white border-gold shadow-sm'
+                        : 'bg-ivory text-espresso-muted border-sand hover:border-gold'
+                    }"
+                  >
+                    Maybe
+                  </button>
+                  <button
+                    onclick="setRsvp('${state.selectedDay}', '${ev.id}', 'decline')"
+                    class="py-1.5 rounded-full text-[11px] font-medium border transition-all ${
+                      ev.rsvp === 'decline'
+                        ? 'bg-terracotta text-white border-terracotta shadow-sm'
+                        : 'bg-ivory text-espresso-muted border-sand hover:border-terracotta'
+                    }"
+                  >
+                    Decline
+                  </button>
+                </div>
               </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button
-                  onclick="setRsvp('${state.selectedDay}', '${ev.id}', 'going')"
-                  class="py-1.5 rounded-full text-[11px] font-medium border transition-all ${
-                    ev.rsvp === 'going'
-                      ? 'bg-sage text-white border-sage shadow-sm'
-                      : 'bg-ivory text-espresso-muted border-sand hover:border-sage'
-                  }"
-                >
-                  Going
-                </button>
-                <button
-                  onclick="setRsvp('${state.selectedDay}', '${ev.id}', 'maybe')"
-                  class="py-1.5 rounded-full text-[11px] font-medium border transition-all ${
-                    ev.rsvp === 'maybe'
-                      ? 'bg-gold text-white border-gold shadow-sm'
-                      : 'bg-ivory text-espresso-muted border-sand hover:border-gold'
-                  }"
-                >
-                  Maybe
-                </button>
-                <button
-                  onclick="setRsvp('${state.selectedDay}', '${ev.id}', 'decline')"
-                  class="py-1.5 rounded-full text-[11px] font-medium border transition-all ${
-                    ev.rsvp === 'decline'
-                      ? 'bg-terracotta text-white border-terracotta shadow-sm'
-                      : 'bg-ivory text-espresso-muted border-sand hover:border-terracotta'
-                  }"
-                >
-                  Decline
-                </button>
-              </div>
-            </div>
+            ` : ''}
           </article>
         `).join('')}
       </div>
@@ -1012,20 +1014,30 @@ function renderCoupleView() {
                     ${d.label} (${d.short}) • ${ev.time} • ${ev.location}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onclick="deleteItineraryEvent('${d.id}', ${idx})"
-                  class="p-1.5 rounded-lg text-charcoal-muted hover:text-red-600 hover:bg-red-50 transition shrink-0"
-                  aria-label="Delete event"
-                >
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onclick="openAddEventModal('${d.id}', '${ev.id}')"
+                    class="p-1.5 rounded-lg text-charcoal-muted hover:text-sage hover:bg-sage-soft transition"
+                    aria-label="Edit event"
+                  >
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteItineraryEvent('${d.id}', ${idx})"
+                    class="p-1.5 rounded-lg text-charcoal-muted hover:text-red-600 hover:bg-red-50 transition"
+                    aria-label="Delete event"
+                  >
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
               </div>
             `)
           ).join('') || `<p class="text-[11px] text-charcoal-muted italic py-1">No events scheduled yet. Tap <strong>+ Event</strong> to add one.</p>`}
         </div>
       </div>
-
+      
       <!-- Searchable Rooming List -->
       <div class="bg-white rounded-3xl border border-sand p-4 shadow-sm">
         <div class="flex items-center justify-between mb-2.5">
@@ -1145,9 +1157,39 @@ function logoutToSplash() {
 // =========================================================================
 // ITINERARY EVENTS MANAGER (ADMIN & ASSIGNED AGENT)
 // =========================================================================
-function openAddEventModal() {
+function openAddEventModal(dayId = null, eventId = null) {
   const modal = document.getElementById('add-event-modal');
-  if (!modal) return;
+  const form = document.getElementById('add-event-form');
+  const titleEl = document.getElementById('event-modal-title');
+  const submitBtn = document.getElementById('event-submit-btn');
+  if (!modal || !form) return;
+
+  form.reset();
+  document.getElementById('event-edit-id').value = '';
+  document.getElementById('event-edit-day').value = '';
+  document.getElementById('event-rsvp-enabled').checked = true;
+
+  if (dayId && eventId && state.events[dayId]) {
+    const ev = state.events[dayId].find((item) => item.id === eventId);
+    if (ev) {
+      titleEl.textContent = 'Edit Itinerary Event';
+      submitBtn.textContent = 'Update Event';
+      document.getElementById('event-edit-id').value = ev.id;
+      document.getElementById('event-edit-day').value = dayId;
+      document.getElementById('event-title-input').value = ev.title || '';
+      document.getElementById('event-date-input').value = ev.date || '';
+      document.getElementById('event-time-input').value = ev.startTimeRaw || '';
+      document.getElementById('event-end-time-input').value = ev.endTimeRaw || '';
+      document.getElementById('event-location-input').value = ev.location || '';
+      document.getElementById('event-dress-input').value = ev.dress || '';
+      document.getElementById('event-desc-input').value = ev.desc || '';
+      document.getElementById('event-rsvp-enabled').checked = ev.rsvpEnabled !== false;
+    }
+  } else {
+    titleEl.textContent = 'Add Itinerary Event';
+    submitBtn.textContent = 'Save Event';
+  }
+
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   if (window.lucide) lucide.createIcons();
@@ -1162,16 +1204,6 @@ function closeAddEventModal() {
   if (form) form.reset();
 }
 
-function formatEventDate(dateStr) {
-  if (!dateStr) return '';
-  const [y, m, d] = dateStr.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric'
-  });
-}
-
 function formatEventTime(timeStr) {
   if (!timeStr) return '';
   const [h, m] = timeStr.split(':').map(Number);
@@ -1183,52 +1215,106 @@ function formatEventTime(timeStr) {
 function saveDemoEvents() {
   try {
     localStorage.setItem('bfb_demo_events', JSON.stringify(state.events));
+    localStorage.setItem('bfb_demo_days', JSON.stringify(state.days));
   } catch (err) {
     console.warn('Could not save events to localStorage', err);
   }
 }
 
-function mapDateToDayId(dateStr) {
+function ensureDayForDate(dateStr) {
   if (!dateStr) return state.selectedDay || 'thu';
   const [y, m, d] = dateStr.split('-').map(Number);
-  const weekday = new Date(y, m - 1, d).getDay(); // 0=Sun ... 4=Thu, 5=Fri, 6=Sat
-  const map = { 4: 'thu', 5: 'fri', 6: 'sat', 0: 'sun' };
-  return map[weekday] || state.selectedDay || 'thu';
+  const dateObj = new Date(y, m - 1, d);
+  const shortLabel = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const weekdayShort = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
+
+  // Reuse an existing day pill if its date matches
+  const existing = state.days.find((day) => day.date === dateStr || day.short === shortLabel);
+  if (existing) return existing.id;
+
+  // Otherwise create a brand-new day pill and sort chronologically
+  const newId = `day-${dateStr}`;
+  state.days.push({
+    id: newId,
+    label: weekdayShort,
+    short: shortLabel,
+    date: dateStr,
+  });
+  state.days.sort((a, b) => (a.date || a.short).localeCompare(b.date || b.short));
+  return newId;
 }
 
-function addItineraryEvent(e) {
+function saveItineraryEvent(e) {
   e.preventDefault();
+
+  const editId = document.getElementById('event-edit-id').value;
+  const editDay = document.getElementById('event-edit-day').value;
 
   const title = document.getElementById('event-title-input').value.trim();
   const date = document.getElementById('event-date-input').value;
-  const time = document.getElementById('event-time-input').value;
+  const startTimeRaw = document.getElementById('event-time-input').value;
+  const endTimeRaw = document.getElementById('event-end-time-input').value;
   const location = document.getElementById('event-location-input').value.trim();
+  const dress = document.getElementById('event-dress-input').value.trim() || 'Resort Attire';
+  const desc = document.getElementById('event-desc-input').value.trim();
+  const rsvpEnabled = document.getElementById('event-rsvp-enabled').checked;
 
-  if (!title || !date || !time || !location) return;
+  if (!title || !date || !startTimeRaw || !location) return;
 
-  const dayId = mapDateToDayId(date);
-  if (!state.events[dayId]) state.events[dayId] = [];
+  const timeDisplay = endTimeRaw
+    ? `${formatEventTime(startTimeRaw)} – ${formatEventTime(endTimeRaw)}`
+    : formatEventTime(startTimeRaw);
 
-  state.events[dayId].push({
-    id: `e-${Date.now()}`,
-    time: formatEventTime(time),
-    title,
-    location,
-    dress: 'Resort Attire',
-    desc: 'Added via Admin Itinerary Manager.',
-    going: 0,
-    maybe: 0,
-    decline: 0,
-    rsvp: null
-  });
+  const targetDayId = ensureDayForDate(date);
+  if (!state.events[targetDayId]) state.events[targetDayId] = [];
 
-  state.selectedDay = dayId;
-  saveDemoEvents();
-
-  closeAddEventModal();
-  if (typeof showToast === 'function') {
+  if (editId && editDay && state.events[editDay]) {
+    const idx = state.events[editDay].findIndex((item) => item.id === editId);
+    if (idx !== -1) {
+      const existing = state.events[editDay][idx];
+      const updated = {
+        ...existing,
+        date,
+        startTimeRaw,
+        endTimeRaw,
+        time: timeDisplay,
+        title,
+        location,
+        dress,
+        desc,
+        rsvpEnabled,
+      };
+      if (editDay === targetDayId) {
+        state.events[editDay][idx] = updated;
+      } else {
+        state.events[editDay].splice(idx, 1);
+        state.events[targetDayId].push(updated);
+      }
+    }
+    showToast('Event updated!', 'check-circle');
+  } else {
+    state.events[targetDayId].push({
+      id: `e-${Date.now()}`,
+      date,
+      startTimeRaw,
+      endTimeRaw,
+      time: timeDisplay,
+      title,
+      location,
+      dress,
+      desc,
+      rsvpEnabled,
+      going: 0,
+      maybe: 0,
+      decline: 0,
+      rsvp: null,
+    });
     showToast('Event added to itinerary!', 'calendar-check');
   }
+
+  state.selectedDay = targetDayId;
+  saveDemoEvents();
+  closeAddEventModal();
   render();
   if (window.lucide) lucide.createIcons();
 }
@@ -1237,9 +1323,7 @@ function deleteItineraryEvent(dayId, index) {
   if (!state.events[dayId]) return;
   state.events[dayId].splice(index, 1);
   saveDemoEvents();
-  if (typeof showToast === 'function') {
-    showToast('Event removed from itinerary', 'trash-2');
-  }
+  showToast('Event removed from itinerary', 'trash-2');
   render();
   if (window.lucide) lucide.createIcons();
 }
