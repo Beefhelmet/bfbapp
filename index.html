@@ -262,80 +262,80 @@
   </div>
   <script src="app.js"></script>
   <!-- Add Event Modal -->
-<div
-  id="add-event-modal"
-  class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-charcoal/40 backdrop-blur-[2px] p-3"
-  onclick="if (event.target === this) closeAddEventModal()"
->
-  <div class="w-full max-w-sm bg-white rounded-3xl p-5 border border-porcelain shadow-xl space-y-4">
-    <div class="flex items-center justify-between">
-      <div>
-        <h3 class="font-semibold text-base text-espresso">Add Itinerary Event</h3>
-        <p class="text-[11px] text-charcoal-muted">Displays immediately on the guest schedule.</p>
+  <div
+    id="add-event-modal"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-charcoal/40 backdrop-blur-[2px] p-3"
+    onclick="if (event.target === this) closeAddEventModal()"
+  >
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 border border-porcelain shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-semibold text-base text-espresso">Add Itinerary Event</h3>
+          <p class="text-[11px] text-charcoal-muted">Displays immediately on the guest schedule.</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeAddEventModal()"
+          class="w-8 h-8 rounded-full bg-alabaster border border-porcelain flex items-center justify-center text-charcoal-muted hover:text-charcoal transition"
+          aria-label="Close"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
-      <button
-        type="button"
-        onclick="closeAddEventModal()"
-        class="w-8 h-8 rounded-full bg-alabaster border border-porcelain flex items-center justify-center text-charcoal-muted hover:text-charcoal transition"
-        aria-label="Close"
-      >
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+
+      <form id="add-event-form" onsubmit="addItineraryEvent(event)" class="space-y-3">
+        <div>
+          <label for="event-title-input" class="block text-[11px] font-medium text-charcoal-muted mb-1">Event Name</label>
+          <input
+            id="event-title-input"
+            type="text"
+            required
+            placeholder="e.g., Welcome Cocktail Hour"
+            class="w-full px-3 py-2.5 rounded-xl border border-sand bg-ivory/60 text-xs text-espresso focus:outline-none focus:border-sage"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="event-date-input" class="block text-[11px] font-medium text-charcoal-muted mb-1">Date</label>
+            <input
+              id="event-date-input"
+              type="date"
+              required
+              class="w-full px-3 py-2.5 rounded-xl border border-sand bg-ivory/60 text-xs text-espresso focus:outline-none focus:border-sage"
+            />
+          </div>
+          <div>
+            <label for="event-time-input" class="block text-[11px] font-medium text-charcoal-muted mb-1">Time</label>
+            <input
+              id="event-time-input"
+              type="time"
+              required
+              class="w-full px-3 py-2.5 rounded-xl border border-sand bg-ivory/60 text-xs text-espresso focus:outline-none focus:border-sage"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="event-location-input" class="block text-[11px] font-medium text-charcoal-muted mb-1">Location</label>
+          <input
+            id="event-location-input"
+            type="text"
+            required
+            placeholder="e.g., Sky Terrace, Main Lobby"
+            class="w-full px-3 py-2.5 rounded-xl border border-sand bg-ivory/60 text-xs text-espresso focus:outline-none focus:border-sage"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-xl bg-sage text-white text-xs font-semibold hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-1.5"
+        >
+          <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+          Save Event
+        </button>
+      </form>
     </div>
-
-    <form id="add-event-form" onsubmit="addItineraryEvent(event)" class="space-y-3">
-      <div>
-        <label for="event-title-input" class="block text-[11px] font-medium text-charcoal-muted mb-1">Event Name</label>
-        <input
-          id="event-title-input"
-          type="text"
-          required
-          placeholder="e.g., Welcome Cocktail Hour"
-          class="w-full px-3 py-2.5 rounded-xl border border-sand bg-ivory/60 text-xs text-espresso focus:outline-none focus:border-sage"
-        />
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label for="event-date-input" class="block text-[11px] font-medium text-charcoal-muted mb-1">Date</label>
-          <input
-            id="event-date-input"
-            type="date"
-            required
-            class="w-full px-3 py-2.5 rounded-xl border border-sand bg-ivory/60 text-xs text-espresso focus:outline-none focus:border-sage"
-          />
-        </div>
-        <div>
-          <label for="event-time-input" class="block text-[11px] font-medium text-charcoal-muted mb-1">Time</label>
-          <input
-            id="event-time-input"
-            type="time"
-            required
-            class="w-full px-3 py-2.5 rounded-xl border border-sand bg-ivory/60 text-xs text-espresso focus:outline-none focus:border-sage"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label for="event-location-input" class="block text-[11px] font-medium text-charcoal-muted mb-1">Location</label>
-        <input
-          id="event-location-input"
-          type="text"
-          required
-          placeholder="e.g., Sky Terrace, Main Lobby"
-          class="w-full px-3 py-2.5 rounded-xl border border-sand bg-ivory/60 text-xs text-espresso focus:outline-none focus:border-sage"
-        />
-      </div>
-
-      <button
-        type="submit"
-        class="w-full py-2.5 rounded-xl bg-sage text-white text-xs font-semibold hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-1.5"
-      >
-        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-        Save Event
-      </button>
-    </form>
   </div>
-</div>
 </body>
 </html>

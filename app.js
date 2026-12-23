@@ -1,4 +1,98 @@
 // =========================================================================
+// DEFAULT MOCK EVENTS & LOCALSTORAGE LOADER
+// =========================================================================
+const DEFAULT_EVENTS = {
+  thu: [
+    {
+      id: 'e1',
+      time: '1:00 PM – 4:00 PM',
+      title: 'Guest Arrivals & Lobby Welcome',
+      location: 'Villas Boramar Lobby Lounge',
+      dress: 'Coastal Casual',
+      desc: 'Enjoy chilled sparkling rosé on arrival and pick up your custom Barefoot Bridal welcome tote.',
+      going: 46, maybe: 4, decline: 1,
+      rsvp: 'going',
+    },
+    {
+      id: 'e2',
+      time: '7:30 PM',
+      title: 'Sunset Tacos & Margaritas',
+      location: 'Palapa Beach Terrace',
+      dress: 'Resort Evening',
+      desc: 'Casual beachfront dinner to reconnect after travel with fresh guacamole and craft tequila.',
+      going: 39, maybe: 7, decline: 2,
+      rsvp: 'going',
+    },
+  ],
+  fri: [
+    {
+      id: 'e3',
+      time: '11:00 AM – 2:00 PM',
+      title: 'Poolside Cabana Takeover',
+      location: 'Oceanfront Infinity Pool',
+      dress: 'Swimwear & Linen Cover-Ups',
+      desc: 'Reserved shaded cabanas, acoustic guitar, and tropical spritzes by the water.',
+      going: 34, maybe: 11, decline: 3,
+      rsvp: 'maybe',
+    },
+    {
+      id: 'e4',
+      time: '6:00 PM – 8:30 PM',
+      title: 'All-White Welcome Party',
+      location: 'Sky Lounge (Updated)',
+      dress: 'All-White Resort Chic',
+      desc: 'Toast the bride and groom overlooking Costa Mujeres with passed hors d’oeuvres and cocktails.',
+      going: 74, maybe: 6, decline: 1,
+      rsvp: 'going',
+    },
+  ],
+  sat: [
+    {
+      id: 'e5',
+      time: '4:30 PM – 5:15 PM',
+      title: 'Oceanfront Wedding Ceremony',
+      location: 'Villas Boramar Beach Pavilion',
+      dress: 'Beach Formal',
+      desc: 'Please be seated by 4:15 PM. Light linen suits and breezy maxi dresses encouraged.',
+      going: 82, maybe: 0, decline: 0,
+      rsvp: 'going',
+    },
+    {
+      id: 'e6',
+      time: '6:00 PM – 11:00 PM',
+      title: 'Cocktail Hour & Reception',
+      location: 'North Palm Lawn',
+      dress: 'Beach Formal',
+      desc: 'Three-course coastal dinner, open bar, live band, and barefoot dancing under string lights.',
+      going: 82, maybe: 0, decline: 0,
+      rsvp: 'going',
+    },
+  ],
+  sun: [
+    {
+      id: 'e7',
+      time: '10:30 AM – 1:00 PM',
+      title: 'Farewell Mimosa Brunch',
+      location: 'Sol & Mar Veranda',
+      dress: 'Breezy Brunch Attire',
+      desc: 'Send off the newlyweds with espresso, tropical fruit, and chilaquiles before departures.',
+      going: 51, maybe: 9, decline: 6,
+      rsvp: 'going',
+    },
+  ],
+};
+
+function loadDemoEvents() {
+  try {
+    const saved = localStorage.getItem('bfb_demo_events');
+    if (saved) return JSON.parse(saved);
+  } catch (err) {
+    console.warn('Could not read saved events from localStorage', err);
+  }
+  return JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+}
+
+// =========================================================================
 // APPLICATION STATE
 // =========================================================================
 const state = {
@@ -17,86 +111,7 @@ const state = {
     { id: 'sat', label: 'Sat Wedding', short: 'Jun 14' },
     { id: 'sun', label: 'Sun Brunch', short: 'Jun 15' },
   ],
-  events: {
-    thu: [
-      {
-        id: 'e1',
-        time: '1:00 PM – 4:00 PM',
-        title: 'Guest Arrivals & Lobby Welcome',
-        location: 'Villas Boramar Lobby Lounge',
-        dress: 'Coastal Casual',
-        desc: 'Enjoy chilled sparkling rosé on arrival and pick up your custom Barefoot Bridal welcome tote.',
-        going: 46, maybe: 4, decline: 1,
-        rsvp: 'going',
-      },
-      {
-        id: 'e2',
-        time: '7:30 PM',
-        title: 'Sunset Tacos & Margaritas',
-        location: 'Palapa Beach Terrace',
-        dress: 'Resort Evening',
-        desc: 'Casual beachfront dinner to reconnect after travel with fresh guacamole and craft tequila.',
-        going: 39, maybe: 7, decline: 2,
-        rsvp: 'going',
-      },
-    ],
-    fri: [
-      {
-        id: 'e3',
-        time: '11:00 AM – 2:00 PM',
-        title: 'Poolside Cabana Takeover',
-        location: 'Oceanfront Infinity Pool',
-        dress: 'Swimwear & Linen Cover-Ups',
-        desc: 'Reserved shaded cabanas, acoustic guitar, and tropical spritzes by the water.',
-        going: 34, maybe: 11, decline: 3,
-        rsvp: 'maybe',
-      },
-      {
-        id: 'e4',
-        time: '6:00 PM – 8:30 PM',
-        title: 'All-White Welcome Party',
-        location: 'Sky Lounge (Updated)',
-        dress: 'All-White Resort Chic',
-        desc: 'Toast the bride and groom overlooking Costa Mujeres with passed hors d’oeuvres and cocktails.',
-        going: 74, maybe: 6, decline: 1,
-        rsvp: 'going',
-      },
-    ],
-    sat: [
-      {
-        id: 'e5',
-        time: '4:30 PM – 5:15 PM',
-        title: 'Oceanfront Wedding Ceremony',
-        location: 'Villas Boramar Beach Pavilion',
-        dress: 'Beach Formal',
-        desc: 'Please be seated by 4:15 PM. Light linen suits and breezy maxi dresses encouraged.',
-        going: 82, maybe: 0, decline: 0,
-        rsvp: 'going',
-      },
-      {
-        id: 'e6',
-        time: '6:00 PM – 11:00 PM',
-        title: 'Cocktail Hour & Reception',
-        location: 'North Palm Lawn',
-        dress: 'Beach Formal',
-        desc: 'Three-course coastal dinner, open bar, live band, and barefoot dancing under string lights.',
-        going: 82, maybe: 0, decline: 0,
-        rsvp: 'going',
-      },
-    ],
-    sun: [
-      {
-        id: 'e7',
-        time: '10:30 AM – 1:00 PM',
-        title: 'Farewell Mimosa Brunch',
-        location: 'Sol & Mar Veranda',
-        dress: 'Breezy Brunch Attire',
-        desc: 'Send off the newlyweds with espresso, tropical fruit, and chilaquiles before departures.',
-        going: 51, maybe: 9, decline: 6,
-        rsvp: 'going',
-      },
-    ],
-  },
+  events: loadDemoEvents(),
   payment: {
     confirmation: '#BB-40928',
     roomType: 'Oceanview Junior Suite',
@@ -191,7 +206,7 @@ function setViewMode(mode) {
     if (dGuest) dGuest.className = 'px-5 py-1.5 rounded-full text-xs font-medium transition-all bg-terracotta text-white shadow-sm';
     if (dCouple) dCouple.className = 'px-5 py-1.5 rounded-full text-xs font-medium transition-all text-espresso-muted hover:text-espresso';
     if (mBtn) mBtn.textContent = 'Couple View';
-    bottomNav.classList.remove('hidden');
+    if (bottomNav) bottomNav.classList.remove('hidden');
   } else {
     if (dCouple) dCouple.className = 'px-5 py-1.5 rounded-full text-xs font-medium transition-all bg-sage text-white shadow-sm';
     if (dGuest) dGuest.className = 'px-5 py-1.5 rounded-full text-xs font-medium transition-all text-espresso-muted hover:text-espresso';
@@ -305,6 +320,7 @@ function setRsvp(dayId, eventId, choice) {
   if (choice === 'maybe') ev.maybe++;
   if (choice === 'decline') ev.decline++;
 
+  saveDemoEvents();
   const labels = { going: 'Going', maybe: 'Maybe', decline: 'Declined' };
   showToast(`RSVP updated to "${labels[choice]}"`, 'check-circle');
   render();
@@ -467,7 +483,6 @@ function sendBroadcast(e) {
   const dot = document.getElementById('notif-dot');
   if (dot) dot.classList.remove('hidden');
   showToast('Broadcast sent to all guests!', 'megaphone');
-  // Switch to Guest View Home tab so user immediately sees live sync
   switchTab('home');
 }
 
@@ -870,8 +885,7 @@ function renderGalleryView() {
 
       <!-- 2-Column Photo Grid -->
       <div class="grid grid-cols-2 gap-3">
-
-      ${filtered.map((p) => `
+        ${filtered.map((p) => `
           <div class="bg-white rounded-2xl border border-sand overflow-hidden shadow-sm flex flex-col">
             <button onclick="openLightbox('${p.id}')" class="relative aspect-[4/3.6] w-full text-left overflow-hidden group" style="background: ${p.bg}">
               ${p.svg}
@@ -907,11 +921,12 @@ function renderCoupleView() {
   };
 
   return `
-  <div class="view-enter p-4 space-y-4">
-    <div class="mb-1">
-      <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sage">Couple Admin Studio</span>
-      <h2 class="font-serif italic text-[28px] leading-none font-semibold text-espresso mt-0.5">Dashboard</h2>
-    </div>
+    <div class="view-enter p-4 space-y-4">
+      <div class="mb-1">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sage">Couple Admin Studio</span>
+        <h2 class="font-serif italic text-[28px] leading-none font-semibold text-espresso mt-0.5">Dashboard</h2>
+      </div>
+
       <!-- KPI Metric Cards -->
       <div class="grid grid-cols-2 gap-2.5">
         <div class="bg-white rounded-2xl border border-sand p-3.5 shadow-sm">
@@ -964,50 +979,52 @@ function renderCoupleView() {
       </form>
 
       <!-- Itinerary Events Manager Card (Admin & Agent) -->
-<div class="bg-white rounded-2xl p-4 border border-porcelain shadow-sm space-y-3">
-  <div class="flex items-center justify-between gap-2">
-    <div class="min-w-0">
-      <div class="flex items-center gap-2">
-        <h3 class="font-semibold text-sm text-espresso">Itinerary Events</h3>
-        <span class="text-[9px] font-semibold uppercase tracking-wider text-sage bg-sage/10 px-2 py-0.5 rounded-full">
-          Admin / Agent
-        </span>
-      </div>
-      <p class="text-[11px] text-charcoal-muted mt-0.5">Manage events shown on the guest schedule.</p>
-    </div>
+      <div class="bg-white rounded-2xl p-4 border border-porcelain shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="font-semibold text-sm text-espresso">Itinerary Events</h3>
+              <span class="text-[9px] font-semibold uppercase tracking-wider text-sage bg-sage/10 px-2 py-0.5 rounded-full">
+                Admin / Agent
+              </span>
+            </div>
+            <p class="text-[11px] text-charcoal-muted mt-0.5">Manage events shown on the guest schedule.</p>
+          </div>
 
-    <button
-      type="button"
-      onclick="openAddEventModal()"
-      class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage text-white text-xs font-semibold shadow-sm hover:opacity-95 active:scale-95 transition shrink-0"
-    >
-      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-      Event
-    </button>
-  </div>
-
-  <!-- Current Scheduled Events List -->
-  <div class="border-t border-porcelain pt-3 space-y-2">
-    ${(state.itinerary || []).map((ev, idx) => `
-      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-ivory/70 border border-sand/70">
-        <div class="min-w-0">
-          <p class="text-xs font-semibold text-espresso truncate">${ev.title}</p>
-          <p class="text-[10px] text-charcoal-muted truncate mt-0.5">
-            ${formatEventDate(ev.date)} • ${formatEventTime(ev.time)} • ${ev.location}
-          </p>
+          <button
+            type="button"
+            onclick="openAddEventModal()"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage text-white text-xs font-semibold shadow-sm hover:opacity-95 active:scale-95 transition shrink-0"
+          >
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            Event
+          </button>
         </div>
-        <button
-          type="button"
-          onclick="deleteItineraryEvent(${idx})"
-          class="p-1.5 rounded-lg text-charcoal-muted hover:text-red-600 hover:bg-red-50 transition shrink-0"
-          aria-label="Delete event"
-        >
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-        </button>
+
+        <!-- Current Scheduled Events List -->
+        <div class="border-t border-porcelain pt-3 space-y-2">
+          ${state.days.flatMap((d) =>
+            (state.events[d.id] || []).map((ev, idx) => `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-ivory/70 border border-sand/70">
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-espresso truncate">${ev.title}</p>
+                  <p class="text-[10px] text-charcoal-muted truncate mt-0.5">
+                    ${d.label} (${d.short}) • ${ev.time} • ${ev.location}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="deleteItineraryEvent('${d.id}', ${idx})"
+                  class="p-1.5 rounded-lg text-charcoal-muted hover:text-red-600 hover:bg-red-50 transition shrink-0"
+                  aria-label="Delete event"
+                >
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            `)
+          ).join('') || `<p class="text-[11px] text-charcoal-muted italic py-1">No events scheduled yet. Tap <strong>+ Event</strong> to add one.</p>`}
+        </div>
       </div>
-    `).join('') || `<p class="text-[11px] text-charcoal-muted italic py-1">No events scheduled yet. Tap <strong>+ Event</strong> to add one.</p>`}
-  </div>
-</div>
 
       <!-- Searchable Rooming List -->
       <div class="bg-white rounded-3xl border border-sand p-4 shadow-sm">
@@ -1064,7 +1081,9 @@ window.addEventListener('DOMContentLoaded', () => {
   render();
 });
 
-// --- Splash / Auth Gate (Prototype Mock) ---
+// =========================================================================
+// SPLASH / AUTH GATE (PROTOTYPE MOCK)
+// =========================================================================
 function handleGroupLogin() {
   const input = document.getElementById('group-code-input');
   const errorEl = document.getElementById('auth-error');
@@ -1116,17 +1135,16 @@ function logoutToSplash() {
   const authScreen = document.getElementById('auth-screen');
   if (authScreen) {
     authScreen.classList.remove('hidden');
-    authScreen.style.display = ''; // restores flex display so it covers the screen again
+    authScreen.style.display = '';
   }
 
   document.getElementById('group-code-input').value = '';
   document.getElementById('auth-error').classList.add('hidden');
 }
 
-/* =========================================================
- * Itinerary Events Manager (Admin & Assigned Agent)
- * ========================================================= */
-
+// =========================================================================
+// ITINERARY EVENTS MANAGER (ADMIN & ASSIGNED AGENT)
+// =========================================================================
 function openAddEventModal() {
   const modal = document.getElementById('add-event-modal');
   if (!modal) return;
@@ -1162,6 +1180,22 @@ function formatEventTime(timeStr) {
   return `${hour12}:${String(m).padStart(2, '0')} ${ampm}`;
 }
 
+function saveDemoEvents() {
+  try {
+    localStorage.setItem('bfb_demo_events', JSON.stringify(state.events));
+  } catch (err) {
+    console.warn('Could not save events to localStorage', err);
+  }
+}
+
+function mapDateToDayId(dateStr) {
+  if (!dateStr) return state.selectedDay || 'thu';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const weekday = new Date(y, m - 1, d).getDay(); // 0=Sun ... 4=Thu, 5=Fri, 6=Sat
+  const map = { 4: 'thu', 5: 'fri', 6: 'sat', 0: 'sun' };
+  return map[weekday] || state.selectedDay || 'thu';
+}
+
 function addItineraryEvent(e) {
   e.preventDefault();
 
@@ -1172,19 +1206,24 @@ function addItineraryEvent(e) {
 
   if (!title || !date || !time || !location) return;
 
-  if (!state.itinerary) state.itinerary = [];
+  const dayId = mapDateToDayId(date);
+  if (!state.events[dayId]) state.events[dayId] = [];
 
-  state.itinerary.push({
-    id: `ev-${Date.now()}`,
+  state.events[dayId].push({
+    id: `e-${Date.now()}`,
+    time: formatEventTime(time),
     title,
-    date,
-    time,
     location,
+    dress: 'Resort Attire',
+    desc: 'Added via Admin Itinerary Manager.',
+    going: 0,
+    maybe: 0,
+    decline: 0,
     rsvp: null
   });
 
-  // Sort chronologically by date and time
-  state.itinerary.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+  state.selectedDay = dayId;
+  saveDemoEvents();
 
   closeAddEventModal();
   if (typeof showToast === 'function') {
@@ -1194,9 +1233,10 @@ function addItineraryEvent(e) {
   if (window.lucide) lucide.createIcons();
 }
 
-function deleteItineraryEvent(index) {
-  if (!state.itinerary) return;
-  state.itinerary.splice(index, 1);
+function deleteItineraryEvent(dayId, index) {
+  if (!state.events[dayId]) return;
+  state.events[dayId].splice(index, 1);
+  saveDemoEvents();
   if (typeof showToast === 'function') {
     showToast('Event removed from itinerary', 'trash-2');
   }
