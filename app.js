@@ -963,6 +963,52 @@ function renderCoupleView() {
         </button>
       </form>
 
+      <!-- Itinerary Events Manager Card (Admin & Agent) -->
+<div class="bg-white rounded-2xl p-4 border border-porcelain shadow-sm space-y-3">
+  <div class="flex items-center justify-between gap-2">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2">
+        <h3 class="font-semibold text-sm text-espresso">Itinerary Events</h3>
+        <span class="text-[9px] font-semibold uppercase tracking-wider text-sage bg-sage/10 px-2 py-0.5 rounded-full">
+          Admin / Agent
+        </span>
+      </div>
+      <p class="text-[11px] text-charcoal-muted mt-0.5">Manage events shown on the guest schedule.</p>
+    </div>
+
+    <button
+      type="button"
+      onclick="openAddEventModal()"
+      class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage text-white text-xs font-semibold shadow-sm hover:opacity-95 active:scale-95 transition shrink-0"
+    >
+      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+      Event
+    </button>
+  </div>
+
+  <!-- Current Scheduled Events List -->
+  <div class="border-t border-porcelain pt-3 space-y-2">
+    ${(state.itinerary || []).map((ev, idx) => `
+      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-ivory/70 border border-sand/70">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-espresso truncate">${ev.title}</p>
+          <p class="text-[10px] text-charcoal-muted truncate mt-0.5">
+            ${formatEventDate(ev.date)} • ${formatEventTime(ev.time)} • ${ev.location}
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="deleteItineraryEvent(${idx})"
+          class="p-1.5 rounded-lg text-charcoal-muted hover:text-red-600 hover:bg-red-50 transition shrink-0"
+          aria-label="Delete event"
+        >
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    `).join('') || `<p class="text-[11px] text-charcoal-muted italic py-1">No events scheduled yet. Tap <strong>+ Event</strong> to add one.</p>`}
+  </div>
+</div>
+
       <!-- Searchable Rooming List -->
       <div class="bg-white rounded-3xl border border-sand p-4 shadow-sm">
         <div class="flex items-center justify-between mb-2.5">
@@ -1075,4 +1121,85 @@ function logoutToSplash() {
 
   document.getElementById('group-code-input').value = '';
   document.getElementById('auth-error').classList.add('hidden');
+}
+
+/* =========================================================
+ * Itinerary Events Manager (Admin & Assigned Agent)
+ * ========================================================= */
+
+function openAddEventModal() {
+  const modal = document.getElementById('add-event-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  if (window.lucide) lucide.createIcons();
+}
+
+function closeAddEventModal() {
+  const modal = document.getElementById('add-event-modal');
+  const form = document.getElementById('add-event-form');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  if (form) form.reset();
+}
+
+function formatEventDate(dateStr) {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric'
+  });
+}
+
+function formatEventTime(timeStr) {
+  if (!timeStr) return '';
+  const [h, m] = timeStr.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const hour12 = h % 12 || 12;
+  return `${hour12}:${String(m).padStart(2, '0')} ${ampm}`;
+}
+
+function addItineraryEvent(e) {
+  e.preventDefault();
+
+  const title = document.getElementById('event-title-input').value.trim();
+  const date = document.getElementById('event-date-input').value;
+  const time = document.getElementById('event-time-input').value;
+  const location = document.getElementById('event-location-input').value.trim();
+
+  if (!title || !date || !time || !location) return;
+
+  if (!state.itinerary) state.itinerary = [];
+
+  state.itinerary.push({
+    id: `ev-${Date.now()}`,
+    title,
+    date,
+    time,
+    location,
+    rsvp: null
+  });
+
+  // Sort chronologically by date and time
+  state.itinerary.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+  closeAddEventModal();
+  if (typeof showToast === 'function') {
+    showToast('Event added to itinerary!', 'calendar-check');
+  }
+  render();
+  if (window.lucide) lucide.createIcons();
+}
+
+function deleteItineraryEvent(index) {
+  if (!state.itinerary) return;
+  state.itinerary.splice(index, 1);
+  if (typeof showToast === 'function') {
+    showToast('Event removed from itinerary', 'trash-2');
+  }
+  render();
+  if (window.lucide) lucide.createIcons();
 }
